@@ -16,8 +16,8 @@
 # app a second time to get at it.
 
 cask "muster" do
-  version "0.30.0"
-  sha256 "50c4b1fc89781c973d40dc4f88d20eb9c5201195287e0e54799fd4ff68b20f38"
+  version "0.31.0"
+  sha256 "38b09b6c698af8c08561ee7f65dd456b806650c9f18f091c4abe713db26dab41"
 
   url "https://github.com/amterp/muster/releases/download/v#{version}/Muster-#{version}-arm64.zip"
   name "Muster"
@@ -29,12 +29,14 @@ cask "muster" do
     strategy :github_latest
   end
 
-  # Two refusals brew can give better than macOS can. Sonoma is what the app's
-  # LSMinimumSystemVersion says, and Apple Silicon is what the release is built
-  # for - without the second, an Intel Mac downloads 60 MB and is told "you
-  # can't open the application because it is not supported on this type of Mac".
-  depends_on macos: :sonoma
+  # The version dependency checks the major release. Refuse older Tahoe versions
+  # before Homebrew replaces an installed app.
+  depends_on macos: :tahoe
   depends_on arch: :arm64
+
+  if MacOS.version < "26.4"
+    disable! date: "2026-12-03", because: "requires macOS 26.4 or newer"
+  end
 
   # The app and the CLI arrive together, which is the whole reason this is a
   # cask. There is a second `muster` on a Muster user's PATH - the app keeps one
