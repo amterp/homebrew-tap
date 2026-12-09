@@ -16,8 +16,8 @@
 # app a second time to get at it.
 
 cask "muster" do
-  version "0.31.0"
-  sha256 "38b09b6c698af8c08561ee7f65dd456b806650c9f18f091c4abe713db26dab41"
+  version "0.32.0"
+  sha256 "7a42af7ce3c064a4f3d309fecf60901af90c1106fb0fb42ff872e87d496f8139"
 
   url "https://github.com/amterp/muster/releases/download/v#{version}/Muster-#{version}-arm64.zip"
   name "Muster"
@@ -91,7 +91,7 @@ cask "muster" do
     costs you nothing and your agents keep working. `brew uninstall --zap muster`
     is what stops them.
 
-    The first launch may ask for permissions. They say Muster Sessions, which is
+    The first launch may ask for permissions. They say Muster Daemon, which is
     the daemon that owns your panes, and the request came from a program running
     in one of them. Answering once covers every pane from then on, including
     after you quit and come back.
